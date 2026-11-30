@@ -1,9 +1,12 @@
-/target
-
-# .NET build artifacts
+# Build & Publish artifacts
 [Bb]in/
 [Oo]bj/
+publish/
+TestResults/
+*.trx
+
+# IDE & User files
 *.user
 *.suo
-*.vs/
+.vs/
 *.DotSettings.user
