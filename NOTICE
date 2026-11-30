@@ -1,0 +1,9 @@
+DiskLens includes algorithmic concepts and visual design inspiration derived from:
+
+disktree (https://github.com/tobi/disktree)
+Copyright (c) 2026 Tobi Lütke
+Licensed under the MIT License.
+
+Windows native C# / .NET 10 / WinUI 3 / Win2D implementation:
+Copyright (c) 2026 Rafael Comunhão Ferreira
+Licensed under the MIT License.

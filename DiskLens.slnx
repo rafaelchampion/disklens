@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DiskLens.App/DiskLens.App.csproj" />
+    <Project Path="src/DiskLens.Core/DiskLens.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DiskLens.Core.Tests/DiskLens.Core.Tests.csproj" />
+  </Folder>
+</Solution>
