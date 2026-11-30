@@ -29,15 +29,26 @@ public sealed partial class MainPage : Page
         Loaded += OnLoaded;
     }
 
-    private void OnLoaded(object sender, RoutedEventArgs e)
+    private async void OnLoaded(object sender, RoutedEventArgs e)
     {
         TreemapCanvas.AttachViewModel(_viewModel);
         _viewModel.PropertyChanged += OnViewModelPropertyChanged;
 
         PopulateDriveList();
 
-        // Don't auto-scan — let the user choose a drive or folder first
-        _viewModel.ScanStatusText = "Select a drive or folder to begin scanning.";
+        var args = Environment.GetCommandLineArgs();
+        if (args.Length > 1 && Directory.Exists(args[1]))
+        {
+            DriveDropdown.Content = Path.GetFileName(args[1].TrimEnd('\\', '/')) is { Length: > 0 } name
+                ? name
+                : args[1];
+            await _viewModel.StartScanAsync(args[1]);
+        }
+        else
+        {
+            // Don't auto-scan — let the user choose a drive or folder first
+            _viewModel.ScanStatusText = "Select a drive or folder to begin scanning.";
+        }
     }
 
     private void PopulateDriveList()

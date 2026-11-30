@@ -214,7 +214,11 @@ public sealed class TreemapCanvasView : UserControl
 
     private void OnDraw(CanvasControl sender, CanvasDrawEventArgs args)
     {
-        var ds = args.DrawingSession;
+        DrawScene(args.DrawingSession, (float)_canvas.ActualWidth, (float)_canvas.ActualHeight);
+    }
+
+    private void DrawScene(CanvasDrawingSession ds, float canvasWidth, float canvasHeight)
+    {
         bool isDark = ActualTheme != ElementTheme.Light;
 
         // Background surface
@@ -229,7 +233,7 @@ public sealed class TreemapCanvasView : UserControl
                 ? "Scanning directory tree..."
                 : "Choose a folder or drive to inspect disk usage";
             var centerRect = new Rect(
-                0, 0, (float)_canvas.ActualWidth, (float)_canvas.ActualHeight);
+                0, 0, canvasWidth, canvasHeight);
             if (_centerMessageFormat != null)
             {
                 ds.DrawText(
@@ -433,7 +437,7 @@ public sealed class TreemapCanvasView : UserControl
         {
             DrawHoverTooltip(
                 ds, _hoveredTile, _pointerPosition, root, isDark,
-                (float)_canvas.ActualWidth, (float)_canvas.ActualHeight);
+                canvasWidth, canvasHeight);
         }
     }
 
