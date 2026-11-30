@@ -15,7 +15,7 @@ public abstract record Finding
     public string Description => this switch
     {
         ReclaimableSpace r =>
-            $"{r.Reason.Label()} — {r.DirName}",
+            $"{r.Reason.Label()} [{r.Reason.SafetyTier().ShortLabel()}] — {r.DirName}",
         Worktrees w =>
             $"{w.Count} worktrees, oldest {w.OldestDays}d",
         StaleExperiments s =>

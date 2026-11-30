@@ -1,4 +1,6 @@
 using System.Runtime.InteropServices;
+using DiskLens.Core.Classify;
+using DiskLens.Core.Tree;
 
 namespace DiskLens.Core.Removal;
 
@@ -12,6 +14,20 @@ public static class RemovalEngine
         Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86),
         Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData),
     ];
+
+    public static SafetyTier GetSafetyTier(Node? node, string path, string scannedRoot)
+    {
+        if (Refuse(path, scannedRoot) != null)
+            return SafetyTier.Protected;
+
+        if (node?.Reclaim is { } reclaim)
+            return reclaim.SafetyTier();
+
+        if (node?.Category == Category.System)
+            return SafetyTier.NeedsJudgment;
+
+        return SafetyTier.NeedsJudgment;
+    }
 
     public static string Normalize(string path)
     {
@@ -61,12 +77,15 @@ public static class RemovalEngine
                 return $"part of protected Windows system location: {protectedFolder}";
         }
 
-        // 6. Recycler or System Volume Information
+        // 6. Recycler, System Volume Information, or critical Windows component directories
         string name = Path.GetFileName(normPath);
         if (string.Equals(name, "$Recycle.Bin", StringComparison.OrdinalIgnoreCase) ||
-            string.Equals(name, "System Volume Information", StringComparison.OrdinalIgnoreCase))
+            string.Equals(name, "System Volume Information", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(name, "WinSxS", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(name, "System32", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(name, "SysWOW64", StringComparison.OrdinalIgnoreCase))
         {
-            return "system storage directory";
+            return "protected system storage directory";
         }
 
         return null;

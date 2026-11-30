@@ -304,7 +304,7 @@
                 </StackPanel>
 
                 <!-- Swatch Legend -->
-                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="9" VerticalAlignment="Center">
                     <StackPanel Orientation="Horizontal" Spacing="4">
                         <Rectangle Width="9" Height="9" Fill="#5177B8" RadiusX="2" RadiusY="2" />
                         <TextBlock Text="Code" FontSize="11" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
@@ -324,6 +324,18 @@
                     <StackPanel Orientation="Horizontal" Spacing="4">
                         <Rectangle Width="9" Height="9" Fill="#8151B8" RadiusX="2" RadiusY="2" />
                         <TextBlock Text="Media" FontSize="11" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="4">
+                        <Rectangle Width="9" Height="9" Fill="#B851A8" RadiusX="2" RadiusY="2" />
+                        <TextBlock Text="Gaming" FontSize="11" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="4">
+                        <Rectangle Width="9" Height="9" Fill="#51B8B0" RadiusX="2" RadiusY="2" />
+                        <TextBlock Text="Browser" FontSize="11" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="4">
+                        <Rectangle Width="9" Height="9" Fill="#9A6B62" RadiusX="2" RadiusY="2" />
+                        <TextBlock Text="System" FontSize="11" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" Spacing="4">
                         <Rectangle Width="9" Height="9" Fill="#7B828D" RadiusX="2" RadiusY="2" />

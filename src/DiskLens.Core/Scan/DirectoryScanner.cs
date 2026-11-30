@@ -198,7 +198,7 @@ public static class DirectoryScanner
             {
                 progress.Finish();
                 TreeAggregation.Aggregate(mftResult, options.Metric);
-                Classifier.Classify(mftResult);
+                Classifier.Classify(mftResult, normalizedRoot);
                 return mftResult;
             }
         }
@@ -216,7 +216,7 @@ public static class DirectoryScanner
 
         progress.Finish();
         TreeAggregation.Aggregate(rootNode, options.Metric);
-        Classifier.Classify(rootNode);
+        Classifier.Classify(rootNode, normalizedRoot);
         return rootNode;
     }
 

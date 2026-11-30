@@ -31,9 +31,24 @@ public enum Category : byte
     Git,
 
     /// <summary>
-    /// Pictures, music, video, games and models.
+    /// Pictures, music, video, and creative assets.
     /// </summary>
     Media,
+
+    /// <summary>
+    /// Games, digital storefronts (Steam, Epic, GOG, Xbox), and shader caches.
+    /// </summary>
+    Gaming,
+
+    /// <summary>
+    /// Web browsers, user profiles, and browser caches.
+    /// </summary>
+    Browser,
+
+    /// <summary>
+    /// Windows OS folders, WinSxS, installers, and system components.
+    /// </summary>
+    System,
 
     /// <summary>
     /// Documents, downloads, desktop.
@@ -61,6 +76,9 @@ public static class CategoryExtensions
         Category.Synced,
         Category.Git,
         Category.Media,
+        Category.Gaming,
+        Category.Browser,
+        Category.System,
         Category.Documents,
         Category.Cache
     ];
@@ -73,6 +91,9 @@ public static class CategoryExtensions
         Category.Synced => "Synced",
         Category.Git => "Git",
         Category.Media => "Media",
+        Category.Gaming => "Gaming",
+        Category.Browser => "Browser",
+        Category.System => "System",
         Category.Documents => "Documents",
         Category.Cache => "Cache",
         Category.Other => "Other",
