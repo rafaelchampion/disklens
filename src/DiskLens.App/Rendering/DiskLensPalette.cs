@@ -22,10 +22,30 @@ public static class DiskLensPalette
         Category.Synced => (0.535f, 1.0f),        // Cyan (Cloud sync)
         Category.Git => (0.955f, 1.0f),           // Crimson/Rose (.git objects)
         Category.Media => (0.745f, 1.0f),         // Purple/Violet (Images, Video, 3D, Audio)
+        Category.Gaming => (0.855f, 0.95f),       // Magenta/Orchid (Games, storefronts, shader caches)
+        Category.Browser => (0.485f, 0.95f),      // Aqua/Sky (Browsers, profiles, web caches)
+        Category.System => (0.020f, 0.45f),       // Muted Terracotta (Windows OS, WinSxS, installers)
         Category.Cache => (0.125f, 0.95f),        // Gold/Amber (Caches, build outputs, temp)
         Category.Documents => (0.600f, 0.18f),    // Muted slate-blue (PDF, Docs, Sheets)
         Category.Other => (0.600f, 0.08f),        // Near-neutral grey (Unknown extensions)
         _ => (0.600f, 0.08f)
+    };
+
+    public static Color SafetyTierColor(SafetyTier tier, bool isDark = true) => tier switch
+    {
+        SafetyTier.Safe => isDark
+            ? Color.FromArgb(255, 74, 222, 128)
+            : Color.FromArgb(255, 22, 163, 74),
+        SafetyTier.ProbablySafe => isDark
+            ? Color.FromArgb(255, 251, 191, 36)
+            : Color.FromArgb(255, 217, 119, 6),
+        SafetyTier.NeedsJudgment => isDark
+            ? Color.FromArgb(255, 248, 113, 113)
+            : Color.FromArgb(255, 220, 38, 38),
+        SafetyTier.Protected => isDark
+            ? Color.FromArgb(255, 148, 163, 184)
+            : Color.FromArgb(255, 71, 85, 105),
+        _ => HighlightAmber
     };
 
     public static Color CategoryFill(Category category, int depth, bool isDark = true)

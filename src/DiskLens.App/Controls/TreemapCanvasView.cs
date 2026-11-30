@@ -470,7 +470,7 @@ public sealed class TreemapCanvasView : UserControl
                 : "Single file");
         string categoryStr = node.Category.Label();
         string reclaimStr = node.Reclaim.HasValue
-            ? $"Reclaimable: {node.Reclaim.Value.Label()}"
+            ? $"Reclaimable: {node.Reclaim.Value.Label()} [{node.Reclaim.Value.SafetyTier().ShortLabel()}]"
             : string.Empty;
 
         float cardW = Math.Clamp(canvasWidth * 0.42f, 280f, 380f);

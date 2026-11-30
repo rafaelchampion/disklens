@@ -157,7 +157,7 @@ public sealed partial class MainPage : Page
             SelectedFilesText.Text = $"{_viewModel.SelectedNode.Files:N0} ({_viewModel.SelectedNode.Dirs:N0} dirs)";
             SelectedCategoryText.Text = _viewModel.SelectedNode.Category.Label();
             SelectedReclaimText.Text = _viewModel.SelectedNode.Reclaim.HasValue
-                ? _viewModel.SelectedNode.Reclaim.Value.Label()
+                ? $"{_viewModel.SelectedNode.Reclaim.Value.Label()} ({_viewModel.SelectedNode.Reclaim.Value.SafetyTier().Label()})"
                 : "No";
 
             ToggleMarkButton.IsEnabled = true;
